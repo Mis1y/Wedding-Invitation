@@ -43,11 +43,11 @@ export function Hosts() {
           <div className="absolute bottom-4 left-4 w-6 h-6 border-b border-l border-gold-accent/25" />
           <div className="absolute bottom-4 right-4 w-6 h-6 border-b border-r border-gold-accent/25" />
 
-          <div className="grid grid-cols-2 gap-8 md:gap-12 text-center">
+          <div className="grid grid-cols-2 gap-4 md:gap-12 text-center">
             {/* Column 1: Asim Khan & Arham Khan */}
-            <div className="space-y-6 border-r border-gold-accent/15 pr-4 md:pr-8">
+            <div className="space-y-6 border-r border-gold-accent/15 pr-2 md:pr-8">
               <div>
-                <span className="font-display text-xl md:text-2xl text-gold-highlight tracking-wide font-bold block">
+                <span className="font-display text-lg md:text-2xl text-gold-highlight tracking-wide font-bold block whitespace-nowrap">
                   Asim Khan
                 </span>
               </div>
@@ -55,16 +55,16 @@ export function Hosts() {
               <div className="mx-auto w-10 h-[0.5px] bg-gold-accent/30" />
 
               <div>
-                <span className="font-display text-lg md:text-xl text-gold-primary tracking-wide font-medium block">
+                <span className="font-display text-base md:text-xl text-gold-primary tracking-wide font-medium block whitespace-nowrap">
                   Arham Khan
                 </span>
               </div>
             </div>
 
             {/* Column 2: Fawad Khan & Burhan Khan */}
-            <div className="space-y-6 pl-4 md:pl-8">
+            <div className="space-y-6 pl-2 md:pl-8">
               <div>
-                <span className="font-display text-xl md:text-2xl text-gold-highlight tracking-wide font-bold block">
+                <span className="font-display text-lg md:text-2xl text-gold-highlight tracking-wide font-bold block whitespace-nowrap">
                   Fawad Khan
                 </span>
               </div>
@@ -72,7 +72,7 @@ export function Hosts() {
               <div className="mx-auto w-10 h-[0.5px] bg-gold-accent/30" />
 
               <div>
-                <span className="font-display text-lg md:text-xl text-gold-primary tracking-wide font-medium block">
+                <span className="font-display text-base md:text-xl text-gold-primary tracking-wide font-medium block whitespace-nowrap">
                   Burhan Khan
                 </span>
               </div>

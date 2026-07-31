@@ -61,7 +61,7 @@ export function RSVP() {
           className="text-center mb-14"
         >
           <span className="font-sans text-[10px] md:text-xs uppercase tracking-[0.4em] text-gold-accent block mb-3">
-            Kindly Respond
+            Your Presence Is Requested
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-gold-highlight font-bold tracking-wide gold-text-glow mb-4">
             RSVP
