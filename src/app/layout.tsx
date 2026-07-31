@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
+import "./globals.css";
+
+const cormorantGaramond = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Shalima Ceremony — Adan & Furqan | January 7, 2027",
+  description:
+    "You are cordially invited to the Shalima Ceremony celebrating the union of Adan Asim and Furqan Ahmed Khan. Barat & Walima — January 7-8, 2027, Lahore, Pakistan.",
+  keywords: [
+    "wedding",
+    "invitation",
+    "shalima",
+    "Adan Asim",
+    "Furqan Ahmed Khan",
+    "Pakistani wedding",
+    "2027",
+  ],
+  openGraph: {
+    title: "Shalima Ceremony — Adan & Furqan",
+    description:
+      "Celebrating the union of Adan Asim & Furqan Ahmed Khan — January 7, 2027",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${cormorantGaramond.variable} ${inter.variable} lenis lenis-smooth h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        {children}
+      </body>
+    </html>
+  );
+}
