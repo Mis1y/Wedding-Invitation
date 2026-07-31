@@ -33,6 +33,7 @@ export function WaxSealEnvelope({ onComplete }: WaxSealEnvelopeProps) {
       },
     });
 
+    // 1. Break the seal
     tl.to(
       sealLeftRef.current,
       {
@@ -57,6 +58,7 @@ export function WaxSealEnvelope({ onComplete }: WaxSealEnvelopeProps) {
       0
     );
 
+    // 2. Open top flap
     tl.to(
       flapRef.current,
       {
@@ -69,6 +71,9 @@ export function WaxSealEnvelope({ onComplete }: WaxSealEnvelopeProps) {
 
     tl.set(flapRef.current, { zIndex: 0 }, 1.0);
 
+    // 3. BRING CARD TO FRONT (zIndex 40) right as it slides out
+    tl.set(cardRef.current, { zIndex: 40 }, 1.0);
+
     tl.to(
       cardRef.current,
       {
@@ -80,6 +85,7 @@ export function WaxSealEnvelope({ onComplete }: WaxSealEnvelopeProps) {
       1.0
     );
 
+    // 4. Zoom sequence
     tl.to(
       envelopeRef.current,
       {
@@ -110,21 +116,23 @@ export function WaxSealEnvelope({ onComplete }: WaxSealEnvelopeProps) {
     >
       <CssGoldParticles count={25} />
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.04)_0%,transparent_80%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.06)_0%,transparent_80%)] pointer-events-none" />
 
       <div
         ref={envelopeRef}
         className="relative w-[340px] h-[240px] md:w-[440px] md:h-[300px] transition-all duration-300 select-none pointer-events-none"
         style={{ perspective: "1000px" }}
       >
-        <div className="absolute inset-0 bg-[#0f0f0f] border border-gold-primary/10 rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.8)]" />
+        {/* Envelope Base */}
+        <div className="absolute inset-0 bg-[#0c0c0e] border border-gold-primary/20 rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.9)]" />
 
+        {/* Inner Card (Updated colors + warm background for visibility) */}
         <div
           ref={cardRef}
-          className="absolute inset-x-4 top-4 bottom-4 bg-[#111111] border border-gold-accent/25 rounded-md px-6 py-8 flex flex-col items-center justify-center text-center z-10 shadow-lg"
+          className="absolute inset-x-4 top-4 bottom-4 bg-[#181614] border border-[#D4AF37]/40 rounded-md px-6 py-8 flex flex-col items-center justify-center text-center z-10 shadow-2xl"
           style={{ transformStyle: "preserve-3d" }}
         >
-          <div className="border border-gold-primary/10 w-full h-full p-4 flex flex-col items-center justify-center relative">
+          <div className="border border-gold-primary/20 w-full h-full p-4 flex flex-col items-center justify-center relative bg-[#12110f]/60 rounded">
             <span className="font-display text-gold-primary text-xl md:text-2xl tracking-[0.3em] gold-text-glow">
               A • F
             </span>
@@ -135,15 +143,16 @@ export function WaxSealEnvelope({ onComplete }: WaxSealEnvelopeProps) {
             <h2 className="font-display text-gold-highlight text-lg md:text-xl tracking-[0.15em] mt-1 font-bold">
               SHALIMA CEREMONY
             </h2>
-            <div className="absolute bottom-2 font-display text-[9px] text-gold-accent/50 tracking-[0.1em]">
+            <div className="absolute bottom-2 font-display text-[9px] text-gold-accent/70 tracking-[0.1em]">
               JANUARY 7, 2027
             </div>
           </div>
         </div>
 
+        {/* Top Flap */}
         <div
           ref={flapRef}
-          className="absolute inset-x-0 top-0 h-1/2 bg-[#141414] border-t border-gold-primary/10 rounded-t-lg z-20"
+          className="absolute inset-x-0 top-0 h-1/2 bg-[#141417] border-t border-gold-primary/15 rounded-t-lg z-20"
           style={{
             clipPath: "polygon(0 0, 100% 0, 50% 100%)",
             transformOrigin: "top",
@@ -151,20 +160,23 @@ export function WaxSealEnvelope({ onComplete }: WaxSealEnvelopeProps) {
           }}
         />
 
+        {/* Side Pockets */}
         <div
-          className="absolute inset-y-0 left-0 w-1/2 bg-[#121212] z-20"
+          className="absolute inset-y-0 left-0 w-1/2 bg-[#111114] z-20"
           style={{ clipPath: "polygon(0 0, 0 100%, 100% 50%)" }}
         />
         <div
-          className="absolute inset-y-0 right-0 w-1/2 bg-[#121212] z-20"
+          className="absolute inset-y-0 right-0 w-1/2 bg-[#111114] z-20"
           style={{ clipPath: "polygon(100% 0, 100% 100%, 0 50%)" }}
         />
 
+        {/* Bottom Pocket */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[60%] bg-[#131313] rounded-b-lg border-b border-gold-primary/10 z-25"
+          className="absolute inset-x-0 bottom-0 h-[60%] bg-[#131316] rounded-b-lg border-b border-gold-primary/15 z-25"
           style={{ clipPath: "polygon(0 100%, 100% 100%, 50% 0)" }}
         />
 
+        {/* Wax Seal */}
         <div
           role="button"
           tabIndex={0}
