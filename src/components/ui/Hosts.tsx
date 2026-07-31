@@ -2,17 +2,11 @@
 
 import { motion } from "framer-motion";
 
-const HOSTS = [
-  "Asim Khan",
-  "Fawad Khan",
-  "Arham Khan",
-  "Burhan Khan",
-] as const;
-
 export function Hosts() {
   return (
     <section className="relative py-20 md:py-28 px-4 overflow-hidden">
       <div className="max-w-4xl mx-auto z-10 relative">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -24,7 +18,7 @@ export function Hosts() {
             With Gratitude
           </span>
           <h2 className="font-display text-2xl md:text-3xl lg:text-4xl text-gold-highlight font-bold tracking-wide gold-text-glow">
-            Hosted By: Mr. &amp; Mrs. Asim Khan
+            Hosted with Gratitude
           </h2>
           <div className="flex items-center justify-center gap-3 mt-6">
             <div className="h-[0.5px] w-12 bg-gradient-to-r from-transparent to-gold-accent/50" />
@@ -35,34 +29,54 @@ export function Hosts() {
           </div>
         </motion.div>
 
+        {/* Parent-Child Symmetry Box */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="glass-card rounded-2xl p-10 md:p-14 relative"
+          className="glass-card rounded-2xl p-8 md:p-12 relative max-w-2xl mx-auto"
         >
+          {/* Decorative Corner Accents */}
           <div className="absolute top-4 left-4 w-6 h-6 border-t border-l border-gold-accent/25" />
           <div className="absolute top-4 right-4 w-6 h-6 border-t border-r border-gold-accent/25" />
           <div className="absolute bottom-4 left-4 w-6 h-6 border-b border-l border-gold-accent/25" />
           <div className="absolute bottom-4 right-4 w-6 h-6 border-b border-r border-gold-accent/25" />
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6">
-            {HOSTS.map((name, index) => (
-              <motion.div
-                key={name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6, delay: index * 0.08, ease: "easeOut" }}
-                className="text-center"
-              >
+          <div className="grid grid-cols-2 gap-8 md:gap-12 text-center">
+            {/* Column 1: Asim Khan & Arham Khan */}
+            <div className="space-y-6 border-r border-gold-accent/15 pr-4 md:pr-8">
+              <div>
                 <span className="font-display text-xl md:text-2xl text-gold-highlight tracking-wide font-bold block">
-                  {name}
+                  Asim Khan
                 </span>
-                <div className="mt-4 mx-auto w-8 h-[0.5px] bg-gold-accent/30" />
-              </motion.div>
-            ))}
+              </div>
+              
+              <div className="mx-auto w-10 h-[0.5px] bg-gold-accent/30" />
+
+              <div>
+                <span className="font-display text-lg md:text-xl text-gold-primary tracking-wide font-medium block">
+                  Arham Khan
+                </span>
+              </div>
+            </div>
+
+            {/* Column 2: Fawad Khan & Burhan Khan */}
+            <div className="space-y-6 pl-4 md:pl-8">
+              <div>
+                <span className="font-display text-xl md:text-2xl text-gold-highlight tracking-wide font-bold block">
+                  Fawad Khan
+                </span>
+              </div>
+
+              <div className="mx-auto w-10 h-[0.5px] bg-gold-accent/30" />
+
+              <div>
+                <span className="font-display text-lg md:text-xl text-gold-primary tracking-wide font-medium block">
+                  Burhan Khan
+                </span>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>

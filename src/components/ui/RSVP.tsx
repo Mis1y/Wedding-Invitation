@@ -18,7 +18,7 @@ function ContactCard({ name, phone, tel, delay = 0 }: ContactCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, delay, ease: "easeOut" }}
-      className="glass-card glass-card-hover rounded-2xl p-8 md:p-10 relative group flex-1 min-w-[260px] block text-center no-underline"
+      className="glass-card glass-card-hover rounded-2xl p-8 md:p-10 relative group max-w-md mx-auto w-full block text-center no-underline"
     >
       <div className="absolute top-3 left-3 w-5 h-5 border-t border-l border-gold-accent/25" />
       <div className="absolute top-3 right-3 w-5 h-5 border-t border-r border-gold-accent/25" />
@@ -67,8 +67,7 @@ export function RSVP() {
             RSVP
           </h2>
           <p className="font-sans text-xs md:text-sm text-text-muted tracking-wider max-w-md mx-auto">
-            We would be honoured by your presence. Please contact us directly
-            to confirm your attendance.
+            We would be honoured by your presence.
           </p>
           <div className="flex items-center justify-center gap-3 mt-6">
             <div className="h-[0.5px] w-12 bg-gradient-to-r from-transparent to-gold-accent/50" />
@@ -79,18 +78,12 @@ export function RSVP() {
           </div>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row gap-6 md:gap-8">
+        <div className="flex justify-center">
           <ContactCard
             name="Arham Khan"
             phone="0307-1099328"
             tel="tel:+923071099328"
             delay={0}
-          />
-          <ContactCard
-            name="Burhan Khan"
-            phone="0344-8188930"
-            tel="tel:+923448188930"
-            delay={0.12}
           />
         </div>
       </div>

@@ -85,6 +85,9 @@ export function EventDetails() {
                 <span className="font-sans text-xs uppercase tracking-[0.15em] text-text-muted block mb-0.5">
                   Timeline
                 </span>
+                <span className="font-serif text-base md:text-lg text-gold-accent block mb-1">
+                  إِنْ شَاءَ ٱللَّٰهُ
+                </span>
                 <span className="font-display text-sm md:text-base text-foreground tracking-wide block">
                   Reception of Barat: 7:00 PM
                 </span>
