@@ -17,9 +17,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Shalima Ceremony — Adan & Furqan | January 7, 2027",
+  title: "Shalima Ceremony • Adan & Furqan",
   description:
-    "You are cordially invited to the Shalima Ceremony celebrating the union of Adan Asim and Furqan Ahmed Khan. Barat & Walima — January 7-8, 2027, Lahore, Pakistan.",
+    "You are cordially invited to celebrate the Shalima Ceremony of Adan Asim and Furqan Ahmed Khan.",
   keywords: [
     "wedding",
     "invitation",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "Shalima Ceremony — Adan & Furqan",
+    title: "Shalima Ceremony • Adan & Furqan",
     description:
-      "Celebrating the union of Adan Asim & Furqan Ahmed Khan — January 7, 2027",
+      "Celebrating the union of Adan Asim & Furqan Ahmed Khan • January 7, 2027",
     type: "website",
   },
 };
