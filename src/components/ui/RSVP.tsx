@@ -1,27 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
+import { PhoneIcon } from "@/components/icons";
 
 export function RSVP() {
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    guests: "1",
-    attending: "yes",
-    message: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission logic here
-    setSubmitted(true);
-  };
-
   return (
     <section className="relative py-20 md:py-28 px-4 overflow-hidden">
       <div className="max-w-xl mx-auto z-10 relative">
-        {/* Header with requested order */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -46,120 +32,39 @@ export function RSVP() {
           </div>
         </motion.div>
 
-        {/* RSVP Card / Form */}
+        {/* Contact RSVP Card */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="glass-card rounded-2xl p-6 md:p-10 relative"
+          className="glass-card rounded-2xl p-8 md:p-10 text-center relative max-w-md mx-auto"
         >
-          {submitted ? (
-            <div className="text-center py-8 space-y-4">
-              <span className="text-3xl">✨</span>
-              <h3 className="font-display text-2xl text-gold-highlight font-medium">
-                Thank You!
-              </h3>
-              <p className="font-sans text-sm text-text-muted">
-                Your response has been received. We look forward to celebrating with you!
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Full Name */}
-              <div>
-                <label className="block font-sans text-xs uppercase tracking-widest text-gold-accent mb-2">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Your Name"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-background/50 border border-gold-accent/20 text-foreground placeholder:text-text-muted/50 focus:outline-none focus:border-gold-primary transition-colors text-sm"
-                />
-              </div>
+          {/* Decorative Corner Accents */}
+          <div className="absolute top-3 left-3 w-4 h-4 border-t border-l border-gold-accent/30 rounded-tl-sm" />
+          <div className="absolute top-3 right-3 w-4 h-4 border-t border-r border-gold-accent/30 rounded-tr-sm" />
+          <div className="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-gold-accent/30 rounded-bl-sm" />
+          <div className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-gold-accent/30 rounded-br-sm" />
 
-              {/* Attendance Choice */}
-              <div>
-                <label className="block font-sans text-xs uppercase tracking-widest text-gold-accent mb-2">
-                  Will you be attending?
-                </label>
-                <div className="grid grid-cols-2 gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ ...formData, attending: "yes" })}
-                    className={`py-3 px-4 rounded-xl border text-xs uppercase tracking-wider transition-all ${
-                      formData.attending === "yes"
-                        ? "bg-gold-primary/20 border-gold-primary text-gold-highlight"
-                        : "border-gold-accent/20 text-text-muted hover:border-gold-accent/40"
-                    }`}
-                  >
-                    Joyfully Accept
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ ...formData, attending: "no" })}
-                    className={`py-3 px-4 rounded-xl border text-xs uppercase tracking-wider transition-all ${
-                      formData.attending === "no"
-                        ? "bg-gold-primary/20 border-gold-primary text-gold-highlight"
-                        : "border-gold-accent/20 text-text-muted hover:border-gold-accent/40"
-                    }`}
-                  >
-                    Regretfully Decline
-                  </button>
-                </div>
-              </div>
+          <div className="space-y-4 mb-8">
+            <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-gold-accent font-medium block">
+              Contact For Attendance
+            </span>
+            <h3 className="font-display text-2xl md:text-3xl text-gold-highlight font-bold tracking-wide">
+              Arham Khan
+            </h3>
+            <p className="font-mono text-sm md:text-base text-foreground/90 tracking-widest">
+              0307 1099328
+            </p>
+          </div>
 
-              {/* Number of Guests */}
-              {formData.attending === "yes" && (
-                <div>
-                  <label className="block font-sans text-xs uppercase tracking-widest text-gold-accent mb-2">
-                    Number of Guests
-                  </label>
-                  <select
-                    value={formData.guests}
-                    onChange={(e) =>
-                      setFormData({ ...formData, guests: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-background/50 border border-gold-accent/20 text-foreground focus:outline-none focus:border-gold-primary transition-colors text-sm"
-                  >
-                    <option value="1" className="bg-background">1 Person</option>
-                    <option value="2" className="bg-background">2 Persons</option>
-                    <option value="3" className="bg-background">3 Persons</option>
-                    <option value="4" className="bg-background">4+ Persons</option>
-                  </select>
-                </div>
-              )}
-
-              {/* Note / Message */}
-              <div>
-                <label className="block font-sans text-xs uppercase tracking-widest text-gold-accent mb-2">
-                  Warm Wishes / Note (Optional)
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Leave a message for the hosts..."
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-background/50 border border-gold-accent/20 text-foreground placeholder:text-text-muted/50 focus:outline-none focus:border-gold-primary transition-colors text-sm resize-none"
-                />
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-accent/25 via-gold-primary/30 to-gold-accent/25 border border-gold-primary/40 text-gold-highlight font-sans text-xs uppercase tracking-[0.3em] transition-all duration-500 hover:border-gold-primary/70 hover:shadow-[0_0_30px_rgba(212,175,55,0.12)]"
-              >
-                Confirm RSVP
-              </button>
-            </form>
-          )}
+          <a
+            href="tel:03071099328"
+            className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-accent/25 via-gold-primary/30 to-gold-accent/25 border border-gold-primary/40 text-gold-highlight font-sans text-xs uppercase tracking-[0.3em] transition-all duration-500 hover:border-gold-primary/70 hover:shadow-[0_0_30px_rgba(212,175,55,0.12)]"
+          >
+            <PhoneIcon className="w-4 h-4 text-gold-primary" strokeWidth={1.5} />
+            Call Now
+          </a>
         </motion.div>
       </div>
     </section>
