@@ -47,10 +47,11 @@ export function EventDetails() {
           <div className="absolute bottom-3 left-3 w-5 h-5 border-b border-l border-gold-accent/30 rounded-bl-sm transition-colors duration-400 group-hover:border-gold-accent/60" />
           <div className="absolute bottom-3 right-3 w-5 h-5 border-b border-r border-gold-accent/30 rounded-br-sm transition-colors duration-400 group-hover:border-gold-accent/60" />
 
-          <div className="flex items-center gap-2 mb-6">
-            <div className="w-2 h-2 rounded-full bg-gold-primary animate-pulse" />
+          {/* Refined Badge */}
+          <div className="flex items-center gap-2 mb-4">
+            <div className="w-1.5 h-1.5 rounded-full bg-gold-primary animate-pulse" />
             <span className="font-sans text-[10px] md:text-xs uppercase tracking-[0.3em] text-gold-accent font-medium">
-              A Celebration of Barat &amp; Walima
+              A Union of Hearts
             </span>
           </div>
 
