@@ -15,7 +15,7 @@ export function Hosts() {
           className="text-center mb-14"
         >
           <h2 className="font-display text-2xl md:text-3xl lg:text-4xl text-gold-highlight font-bold tracking-wide gold-text-glow">
-            Hosted with Gratitude
+            Hosted with Gratitude By
           </h2>
           <div className="flex items-center justify-center gap-3 mt-6">
             <div className="h-[0.5px] w-12 bg-gradient-to-r from-transparent to-gold-accent/50" />
