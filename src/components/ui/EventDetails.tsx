@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { MapPinIcon, ClockIcon, CalendarIcon } from "@/components/icons";
+import { AddToCalendar } from "@/components/ui/AddToCalendar";
 
 const MAPS_URL =
   "https://maps.google.com/?q=Viva+La+Vida+Garrison+Lahore";
@@ -114,18 +115,21 @@ export function EventDetails() {
             </div>
           </div>
 
-          <a
-            href={MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/btn inline-flex items-center justify-center gap-2.5 w-full md:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-gold-accent/25 via-gold-primary/30 to-gold-accent/25 border border-gold-primary/40 text-gold-highlight font-sans text-xs uppercase tracking-[0.3em] transition-all duration-500 hover:border-gold-primary/70 hover:shadow-[0_0_30px_rgba(212,175,55,0.12)]"
-          >
-            <MapPinIcon
-              className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:scale-110"
-              strokeWidth={1.5}
-            />
-            View Location
-          </a>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/btn inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-gold-accent/25 via-gold-primary/30 to-gold-accent/25 border border-gold-primary/40 text-gold-highlight font-sans text-xs uppercase tracking-[0.3em] transition-all duration-500 hover:border-gold-primary/70 hover:shadow-[0_0_30px_rgba(212,175,55,0.12)]"
+            >
+              <MapPinIcon
+                className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:scale-110"
+                strokeWidth={1.5}
+              />
+              View Location
+            </a>
+            <AddToCalendar />
+          </div>
         </motion.div>
       </div>
     </section>
