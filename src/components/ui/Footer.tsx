@@ -14,22 +14,7 @@ export function Footer() {
         {/* Animated Heart Signature */}
         <div className="flex items-center justify-center gap-3 font-display text-xl md:text-2xl text-gold-highlight font-medium tracking-wide gold-text-glow">
           <span>Adan</span>
-          
-          {/* Pulsing Heart Animation */}
-          <motion.span
-            animate={{
-              scale: [1, 1.22, 1, 1.18, 1],
-            }}
-            transition={{
-              duration: 1.8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="inline-block text-gold-primary text-base md:text-lg"
-          >
-            ♥
-          </motion.span>
-
+          <span className="text-gold-primary text-base md:text-lg select-none">•</span>
           <span>Furqan</span>
         </div>
       </div>

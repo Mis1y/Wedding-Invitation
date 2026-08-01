@@ -139,8 +139,8 @@ export function WaxSealEnvelope({ onComplete }: WaxSealEnvelopeProps) {
           }}
         >
           <div className="border border-gold-primary/25 w-full h-full p-4 flex flex-col items-center justify-center relative bg-[#0e0d0b]/90 rounded">
-            <span className="font-display text-gold-primary text-xl md:text-2xl tracking-[0.3em] gold-text-glow">
-              A • F
+            <span className="font-display text-gold-highlight text-xl md:text-2xl tracking-[0.2em] gold-text-glow font-medium">
+              Adan • Furqan
             </span>
             <div className="w-12 h-[1px] bg-gold-accent/40 my-3" />
             <p className="font-sans text-[8px] md:text-[9px] uppercase tracking-[0.25em] text-text-muted">
