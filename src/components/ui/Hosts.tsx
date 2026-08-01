@@ -14,9 +14,6 @@ export function Hosts() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center mb-14"
         >
-          <span className="font-sans text-[10px] md:text-xs uppercase tracking-[0.4em] text-gold-accent block mb-3">
-            Cordially Invited By
-          </span>
           <h2 className="font-display text-2xl md:text-3xl lg:text-4xl text-gold-highlight font-bold tracking-wide gold-text-glow">
             Hosted with Gratitude
           </h2>
