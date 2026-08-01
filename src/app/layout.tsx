@@ -29,6 +29,11 @@ export const metadata: Metadata = {
     "Pakistani wedding",
     "2027",
   ],
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   openGraph: {
     title: "Shalima Ceremony — Adan & Furqan",
     description:
