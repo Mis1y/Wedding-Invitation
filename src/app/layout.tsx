@@ -17,9 +17,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Shalima Ceremony • Adan & Furqan | January 7, 2027",
-  description:
-    "You are cordially invited to celebrate the Shalima Ceremony of Adan Asim and Furqan Ahmed Khan — Barat & Walima, January 7-8, 2027, Lahore, Pakistan.",
+  title: "Adan & Furqan's Wedding",
+  description: "You are invited to celebrate our special day",
   keywords: [
     "wedding",
     "invitation",
@@ -35,30 +34,28 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "Shalima Ceremony • Adan & Furqan",
-    description:
-      "Celebrating the union of Adan Asim & Furqan Ahmed Khan • January 7, 2027 • Lahore, Pakistan",
+    title: "Adan & Furqan's Wedding",
+    description: "You are invited to celebrate our special day",
+    url: "https://shalima-invitation.vercel.app",
     type: "website",
     siteName: "Adan & Furqan — Shalima 2027",
     locale: "en_US",
-    url: "https://adanandfurqan.com",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://shalima-invitation.vercel.app/assets/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Shalima Ceremony — Adan Asim & Furqan Ahmed Khan, January 7, 2027",
+        alt: "Adan & Furqan's Wedding Invitation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shalima Ceremony • Adan & Furqan",
-    description:
-      "You are cordially invited — January 7, 2027, Lahore, Pakistan",
-    images: ["/og-image.png"],
+    title: "Adan & Furqan's Wedding",
+    description: "You are invited to celebrate our special day",
+    images: ["https://shalima-invitation.vercel.app/assets/og-image.png"],
   },
-  metadataBase: new URL("https://adanandfurqan.com"),
+  metadataBase: new URL("https://shalima-invitation.vercel.app"),
 };
 
 export default function RootLayout({
