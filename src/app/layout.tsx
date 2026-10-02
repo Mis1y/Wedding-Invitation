@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
+import ClarityAnalytics from "@/components/ClarityAnalytics";
 
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -69,6 +70,7 @@ export default function RootLayout({
       className={`${cormorantGaramond.variable} ${inter.variable} lenis lenis-smooth h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <ClarityAnalytics />
         {children}
       </body>
     </html>
